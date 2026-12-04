@@ -270,7 +270,7 @@ h1{font:900 clamp(24px,3.3vw,39px)/1.12 var(--disp);letter-spacing:-.01em;margin
 
 #pins{transition:opacity .25s;pointer-events:none}
 #pins.hide{opacity:0}
-.pin-ring{fill:none;stroke:#fff;stroke-width:1.4px;vector-effect:non-scaling-stroke;opacity:.65;transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-out infinite}
+.pin-ring{fill:none;stroke:#fff;stroke-width:1.4px;vector-effect:non-scaling-stroke;opacity:.7}
 .pin-dot{fill:#14202f;stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke}
 .pin-hot{fill:#ffd43b;stroke:#14202f;stroke-width:1.4px;vector-effect:non-scaling-stroke}
 .pin-num{fill:#14202f;font:900 6.5px/1 var(--disp);text-anchor:middle;dominant-baseline:central;pointer-events:none}
@@ -716,7 +716,7 @@ mark{background:#fff099;color:#14202f;border-radius:2px;padding:0 2px}
           </div>
           <div class="ov ovbl">
             <div class="map-status" aria-hidden="true">
-              <span><span class="sw-scale"><i style="background:#b9d4ee"></i><i style="background:#f28b30"></i><i style="background:#a64b12"></i></span>色の濃さ＝話の多さ</span>
+              <span><span class="sw-scale"><i style="background:color-mix(in srgb,#f28b30 62%,#fff)"></i><i style="background:#f28b30"></i><i style="background:color-mix(in srgb,#f28b30 78%,#14202f)"></i></span>1件・2〜4件・5件〜</span>
               <span><i class="sw-dot off"></i>未記録</span>
             </div>
           </div>
@@ -1017,7 +1017,8 @@ function triggerRipple(prefId){
   const rg=$("#ripple");
   if(!rg||!prefId){if(rg)rg.innerHTML="";return}
   const [ax,ay]=anchor(prefId);
-  rg.innerHTML=`<g transform="translate(${ax.toFixed(1)} ${ay.toFixed(1)})"><circle class="rip-c" r="5"/><circle class="rip-c" r="5" style="animation-delay:.16s"/></g>`;
+  const r=(vb[2]*.035).toFixed(2);
+  rg.innerHTML=`<g transform="translate(${ax.toFixed(1)} ${ay.toFixed(1)})"><circle class="rip-c" r="${r}"/><circle class="rip-c" r="${r}" style="animation-delay:.16s"/></g>`;
 }
 function fly(to,done){
   cancelAnimationFrame(anim);
@@ -1266,7 +1267,7 @@ function sil(id,cls,col){
 const hiText=(text,q)=>{
   const safe=esc(text);
   if(!q)return safe;
-  const re=new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")})`,"gi");
+  const re=new RegExp(`(${esc(q).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")})`,"gi");
   return safe.replace(re,"<mark>$1</mark>");
 };
 
@@ -1350,7 +1351,7 @@ function renderSheet(){
           </div>`
         +renderStoryCards(list,"");
     }else{
-      const gc=GENRES.map(g=>[g,ORDER.reduce((a,id)=>a+(CHARMS[id]||[]).filter(c=>genreOf(c)===g).length,0)]);
+      const gc=GENRES.map(g=>[g,ORDER.reduce((a,id)=>a+(CHARMS[id]||[]).filter(c=>genreOf(c)===g&&(!state.kai||(c.kai||"")===state.kai)&&matchesQuery(byId[id],c)).length,0)]);
       const mx=Math.max(1,...gc.map(x=>x[1]));
       h+=`<h2>ジャンルごとの話の数</h2><p class="cnt">押すと地図と一覧をそのジャンルに絞りこめます</p>
           <div class="gbars" style="margin-top:12px">${gc.map(([g,n])=>`<button type="button" class="gb${state.genre===g.k?" on":""}" data-genre="${esc(state.genre===g.k?"":g.k)}" aria-pressed="${state.genre===g.k}"><span>${esc(g.k)}</span><span class="gt"><i style="width:${(n/mx*100).toFixed(1)}%;background:${g.c}"></i></span><span class="gv">${n}件</span></button>`).join("")}</div>`;
@@ -1542,7 +1543,7 @@ async function loadFromSheet(){
     rows.slice(1).forEach(r=>{
       const pid=resolvePrefId(r[iPref]);
       const title=(r[iTitle]||"").trim();
-      if(!pid||!title)return;
+      if(!pid||!title){if(r.some(x=>x.trim()))console.warn("読み込めなかった行（県名か見出しを確認）:",r.join(" | "));return}
       const kai=iKai>=0?(r[iKai]||"").trim():"";
       if(!CHARMS[pid])CHARMS[pid]=[];
       CHARMS[pid].push({
