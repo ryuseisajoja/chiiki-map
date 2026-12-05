@@ -773,7 +773,7 @@ const OTHER={k:"その他",c:"#6b7280"};
    下の SHEET_CSV_URL に入れると、開くたびに最新データを自動で読み込みます。
    列見出し（1行目）：pref, place, tag, title, body, kai
    ※空欄のままなら下の CHARMS データを使います。 */
-const SHEET_CSV_URL="";
+const SHEET_CSV_URL="https://docs.google.com/spreadsheets/d/1Q7gOTC4m6EghdsVHjTU_nYVzj-L7J5hQBYARjvsK79w/gviz/tq?tqx=out:csv&sheet=%E3%83%87%E3%83%BC%E3%82%BF";
 
 /* ===== 開催回 ===== */
 const KAI=["12/1"];
@@ -1527,10 +1527,18 @@ function resolvePrefId(val){
   const hit=PREFS.find(p=>p.name===v||short(p.name)===v);
   return hit?hit.id:"";
 }
+/* 開催回の書き方をそろえる（スプシが日付に変えても「12/15」に戻す） */
+function normKai(v){
+  v=String(v||"").trim().replace(/[０-９／]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
+  let m=v.match(/^\d{4}[\/\-.](\d{1,2})[\/\-.](\d{1,2})/);if(m)return +m[1]+"/"+ +m[2];
+  m=v.match(/^(\d{1,2})[\/\-.](\d{1,2})(?:[\/\-.]\d{2,4})?$/);if(m)return +m[1]+"/"+ +m[2];
+  m=v.match(/^(\d{1,2})月(\d{1,2})日?/);if(m)return +m[1]+"/"+ +m[2];
+  return v;
+}
 async function loadFromSheet(){
   if(!SHEET_CSV_URL)return;
   try{
-    const res=await fetch(SHEET_CSV_URL);
+    const res=await fetch(SHEET_CSV_URL,{cache:"no-store"});
     if(!res.ok)return;
     const rows=parseCSV(await res.text());
     if(rows.length<2)return;
@@ -1544,7 +1552,7 @@ async function loadFromSheet(){
       const pid=resolvePrefId(r[iPref]);
       const title=(r[iTitle]||"").trim();
       if(!pid||!title){if(r.some(x=>x.trim()))console.warn("読み込めなかった行（県名か見出しを確認）:",r.join(" | "));return}
-      const kai=iKai>=0?(r[iKai]||"").trim():"";
+      const kai=normKai(iKai>=0?r[iKai]:"");
       if(!CHARMS[pid])CHARMS[pid]=[];
       CHARMS[pid].push({
         place:iPlace>=0?(r[iPlace]||"").trim():"",
