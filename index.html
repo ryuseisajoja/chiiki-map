@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>地域を想う会 47都道府県 魅力マップ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -641,6 +641,40 @@ mark{background:#fff099;color:#14202f;border-radius:2px;padding:0 2px}
   .rail{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stab{font-size:12px;padding:7px 2px}
 }
+/* ---------- スマホ：アプリのように1画面に収める ---------- */
+@media(max-width:920px) and (min-height:540px){
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  body{display:flex;flex-direction:column;height:100dvh}
+  .band.top{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+  .band.top>.wrap{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column}
+  .head{flex-wrap:nowrap;align-items:center;gap:10px;margin-bottom:8px}
+  .head>div:first-child{min-width:0}
+  h1{font-size:clamp(18px,5.2vw,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sub,.sc-sub,.ticks{display:none}
+  .score{flex:none;gap:6px}
+  .big{font-size:26px}
+  .sc{flex:none}
+  .sc p{font-size:11.5px;max-width:5.5em;line-height:1.25}
+  .dock{flex:none;padding:8px;gap:8px;margin-bottom:8px}
+  .search-box input{height:40px}
+  .dock-row2 .kai-sel,.gp{height:32px}
+  .active-bar{padding:6px 10px;font-size:12px}
+  .m-switch{flex:none;margin-bottom:8px}
+  .m-switch button{padding:8px 4px}
+  .stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+  .mapcol{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .mapbox{flex:1 1 auto;height:auto;min-height:0;max-height:none}
+  .rail{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:8px;padding-bottom:1px}
+  .rail::-webkit-scrollbar{display:none}
+  .rb{flex:0 0 auto;min-width:92px;min-height:46px;padding:6px 8px}
+  .sheet{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:12px}
+  body[data-mpane="map"][data-view="pref"] .mapcol{flex:0 0 auto}
+  body[data-mpane="map"][data-view="pref"] .mapbox{flex:none;height:38dvh}
+  body[data-mpane="map"][data-view="pref"] .sheet .snav{display:none}
+  body[data-mpane="board"] .band.top{flex:none}
+  body[data-mpane="board"] .stage{display:none}
+  body[data-mpane="board"] .board{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -1110,6 +1144,7 @@ function go(n,o={}){
     $("#mSwitch").querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.mp==="map")));
   }
   paint();
+  if(wasKey!==nowKey)sheet.scrollTop=0;
   const finish=()=>{showLabels();if(state.view==="pref")triggerRipple(state.pref);else triggerRipple("")};
   const runCamera=()=>{
     if(wasKey!==nowKey||o.first){
