@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>地域を想う会 47都道府県 魅力マップ</title>
-<meta name="description" content="地域を想う会で話に出た各地のいいところを、47都道府県の地図に色をぬって集めてる。">
+<meta name="description" content="地域を想う会で出た、各地のいいところを47都道府県の地図に色をぬって集めています。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="地域を想う会">
 <meta property="og:title" content="47都道府県 魅力マップ｜地域を想う会">
-<meta property="og:description" content="地域を想う会で話に出た各地のいいところを、47都道府県の地図に色をぬって集めてる。">
+<meta property="og:description" content="地域を想う会で出た、各地のいいところを47都道府県の地図に色をぬって集めています。">
 <meta property="og:url" content="https://ryuseisajoja.github.io/chiiki-map/">
 <meta property="og:image" content="https://ryuseisajoja.github.io/chiiki-map/ogp.png">
 <meta property="og:image:width" content="1200">
@@ -430,7 +430,7 @@ h1{font:900 clamp(24px,3.3vw,39px)/1.12 var(--disp);letter-spacing:-.01em;margin
 .feed li+li{border-top:1px solid var(--rule)}
 .feed button{
   width:100%;
-  display:grid;grid-template-columns:11px 4.8em minmax(0,1fr) auto;
+  display:grid;grid-template-columns:11px 4.8em minmax(0,1fr);
   gap:9px;align-items:start;text-align:left;
   background:none;border:0;padding:11px 4px;cursor:pointer;line-height:1.45;
   border-radius:6px;transition:background .12s;
@@ -790,13 +790,11 @@ mark{background:#ffe38f;color:#2f3651}
     <header class="head">
       <div>
         <h1>47都道府県 魅力マップ</h1>
-        <p class="sub">地域を想う会で話に出た各地のいいところを、地図に色をぬって集めてる。</p>
       </div>
       <div class="score" aria-live="polite">
         <div class="big"><b id="pnum">0</b><span>/47</span></div>
         <div class="sc">
           <p id="plabel">色がついた都道府県</p>
-          <p class="sc-sub" id="storyCount"></p>
           <div class="ticks" id="ticks" aria-hidden="true"></div>
         </div>
       </div>
@@ -806,7 +804,7 @@ mark{background:#ffe38f;color:#2f3651}
     <div class="dock">
       <div class="search-box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search" type="search" placeholder="県名・市町村・キーワードでさがす" aria-label="県名や市町村、キーワードで探す">
+        <input id="search" type="search" placeholder="県名・市町村・キーワードで探す" aria-label="県名や市町村、キーワードで探す">
         <span class="kbd-hint" id="kbdHint">/</span>
         <button type="button" class="search-clear" id="searchClear" aria-label="検索をクリア" hidden>×</button>
       </div>
@@ -818,7 +816,7 @@ mark{background:#ffe38f;color:#2f3651}
       </div>
       <div class="active-bar" id="activeBar" hidden>
         <span id="activeText"></span>
-        <button type="button" class="reset-btn" id="resetAllBtn">ぜんぶ表示する</button>
+        <button type="button" class="reset-btn" id="resetAllBtn">条件をクリア</button>
       </div>
     </div>
 
@@ -832,7 +830,7 @@ mark{background:#ffe38f;color:#2f3651}
     <div class="stage">
       <div class="mapcol">
         <div class="mapbox" id="mapbox">
-          <svg id="map" viewBox="0 -6 438 404" role="group" aria-label="日本地図。地方を選ぶと、その地方に寄る">
+          <svg id="map" viewBox="0 -6 438 404" role="group" aria-label="日本地図。地方を選ぶと、その地方に寄ります">
             <defs>
               <pattern id="hatch" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(38)">
                 <rect id="hatr" width="1.2" height="4" fill="#fff" opacity=".26"/>
@@ -849,7 +847,7 @@ mark{background:#ffe38f;color:#2f3651}
           <svg class="lead" id="lead" aria-hidden="true"></svg>
           <div class="ov ovtl">
             <div class="navrow">
-              <button type="button" class="home" id="home" title="Escキーでも1つ戻れる" hidden>← 全国にもどる</button>
+              <button type="button" class="home" id="home" title="Escキーでも1つ戻れます" hidden>← 全国にもどる</button>
               <nav class="crumbs" id="crumbs" aria-label="いま見ている場所" hidden></nav>
             </div>
             <p class="hint" id="hint"></p>
@@ -857,7 +855,7 @@ mark{background:#ffe38f;color:#2f3651}
           <div class="ov ovbl">
             <div class="map-status" aria-hidden="true">
               <span><span class="sw-scale"><i style="background:color-mix(in srgb,#ffb784 55%,#fff)"></i><i style="background:#ffb784"></i><i style="background:color-mix(in srgb,#ffb784 72%,#8a5a9e)"></i></span>1件・2〜4件・5件〜</span>
-              <span><i class="sw-dot off"></i>まだ空白</span>
+              <span><i class="sw-dot off"></i>話なし</span>
             </div>
           </div>
           <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
@@ -874,7 +872,7 @@ mark{background:#ffe38f;color:#2f3651}
   <div class="wrap">
     <div class="tmap" id="tmap"></div>
     <div class="foot">
-      <p>地域を想う会は、毎月第1・第3火曜にオンラインで集まってる。</p>
+      <p>地域を想う会は、毎月第1・第3火曜にオンラインで集まっています。</p>
       <p>地図の形：@svg-maps/japan（Victor Cazanave、CC BY 4.0）</p>
     </div>
   </div>
@@ -921,32 +919,32 @@ const KAI=["12/1"];
 /* ===== データ ===== */
 const CHARMS={
   okayama:[
-    {place:"西粟倉村",tag:"人・県民性",title:"合併しなかった村",body:"人口は1,250人くらいで、そのうち2割以上が移住してきた人らしい。村の9割以上が山になってる。",kai:"12/1"},
-    {place:"西粟倉村",tag:"人・県民性",title:"役場の動きが速い",body:"イベントに出たいって相談したら、2日後くらいにはOKが返ってきたらしい。",kai:"12/1"},
-    {place:"西粟倉村",tag:"人・県民性",title:"村の木でできた役場",body:"庁舎の9割以上に村の木を使ってる。図書館や無料のコワーキングスペースもあって、役場で作業してると村の人が話しかけてくれる。",kai:"12/1"},
-    {place:"西粟倉村",tag:"観光地・自然",title:"薪で沸かす冷泉の温泉宿",body:"湧いてくる水は14度くらいしかない。山に捨てられるはずだった木を買い取って、薪にして沸かしてる。",kai:"12/1"},
-    {place:"西粟倉村",tag:"観光地・自然",title:"卵型のサウナ",body:"世界に5つしかない卵型のサウナがある。出たらそのまま目の前の川に飛び込める。",kai:"12/1"},
-    {place:"西粟倉村",tag:"人・県民性",title:"百年の森構想",body:"50年前から50年後まで森を守って、森と一緒に村を続けていこうっていう考え方で、村のあちこちにこの言葉が書いてある。",kai:"12/1"},
-    {place:"西粟倉村",tag:"観光地・自然",title:"大阪から行ける",body:"大阪から車で1時間45分くらいで行ける。特急スーパーはくとを使えば、隣町まで2時間半くらいで着く。兵庫と鳥取との県境にある。",kai:"12/1"}
+    {place:"西粟倉村",tag:"人・県民性",title:"合併しなかった村",body:"人口は1,250人ほどで、そのうち2割以上が移住してきた人だそうです。村の9割以上は山です。",kai:"12/1"},
+    {place:"西粟倉村",tag:"人・県民性",title:"役場の動きが速い",body:"イベントに出たいと相談したら、2日後くらいにはOKが出たそうです。",kai:"12/1"},
+    {place:"西粟倉村",tag:"人・県民性",title:"村の木でできた役場",body:"庁舎の9割以上に村の木を使っています。図書館や無料のコワーキングスペースもあって、役場で作業していると村の人が話しかけてくれるそうです。",kai:"12/1"},
+    {place:"西粟倉村",tag:"観光地・自然",title:"薪で沸かす冷泉の温泉宿",body:"湧いている水は14度くらいしかないので、山に捨てられるはずだった木を買い取って、薪で沸かしています。",kai:"12/1"},
+    {place:"西粟倉村",tag:"観光地・自然",title:"卵型のサウナ",body:"世界に5つしかない卵型のサウナがあって、出たらそのまま目の前の川に飛び込めます。",kai:"12/1"},
+    {place:"西粟倉村",tag:"人・県民性",title:"百年の森構想",body:"50年前から50年後まで森を守り、森と一緒に村を続けていこうという考え方です。村のあちこちにこの言葉が書いてあります。",kai:"12/1"},
+    {place:"西粟倉村",tag:"観光地・自然",title:"大阪から行ける",body:"大阪から車で1時間45分くらいです。特急スーパーはくとなら、隣町まで2時間半くらいで行けます。兵庫と鳥取との県境にある村です。",kai:"12/1"}
   ],
   tottori:[
-    {place:"智頭町・若桜町",tag:"観光地・自然",title:"智頭急行と若桜鉄道",body:"智頭急行は電化されてないから、気動車（いわゆる汽車）が走ってる。1両だけの車両がかわいかったって声もあった。近くの恋山形駅の話も出た。",kai:"12/1"}
+    {place:"智頭町・若桜町",tag:"観光地・自然",title:"智頭急行と若桜鉄道",body:"智頭急行は電化されていないので、気動車（いわゆる汽車）が走っています。1両だけの車両がかわいかったという話や、近くの恋山形駅の話も出ました。",kai:"12/1"}
   ],
   tokushima:[
-    {place:"徳島市",tag:"祭り・文化",title:"阿波おどり",body:"徳島出身の人が自己紹介したら、すぐに「阿波おどり！」って声が上がった。",kai:"12/1"},
-    {place:"徳島空港（松茂町）",tag:"食べもの",title:"徳島ラーメン",body:"徳島空港で食べたことがあるって人がいた。",kai:"12/1"}
+    {place:"徳島市",tag:"祭り・文化",title:"阿波おどり",body:"徳島出身の人が自己紹介したとたん、「阿波おどり！」と声が上がりました。",kai:"12/1"},
+    {place:"徳島空港（松茂町）",tag:"食べもの",title:"徳島ラーメン",body:"徳島空港で食べたことがある人がいました。",kai:"12/1"}
   ],
   gifu:[
-    {tag:"食べもの",title:"岐阜タンメン",body:"岐阜出身の人が好きな食べ物に挙げたら、「岐阜タンメン、私も好き」って声が続いた。",kai:"12/1"}
+    {tag:"食べもの",title:"岐阜タンメン",body:"岐阜出身の人が好きな食べ物に挙げると、「岐阜タンメン、私も好き！」という声が続きました。",kai:"12/1"}
   ],
   iwate:[
-    {place:"陸前高田市",tag:"祭り・文化",title:"奇跡の一本松",body:"横浜で開かれるGREEN×EXPO 2027にも来るらしい。月に2回、陸前高田に通ってる参加者もいる。",kai:"12/1"}
+    {place:"陸前高田市",tag:"祭り・文化",title:"奇跡の一本松",body:"横浜で開かれるGREEN×EXPO 2027にも来るそうです。月に2回、陸前高田に通っている参加者もいます。",kai:"12/1"}
   ],
   aichi:[
-    {place:"名古屋市",tag:"人・県民性",title:"陸前高田との交流",body:"名古屋市と陸前高田市は、東日本大震災の復興支援がきっかけで、今も交流が続いてるらしい。",kai:"12/1"}
+    {place:"名古屋市",tag:"人・県民性",title:"陸前高田との交流",body:"名古屋市と陸前高田市は、東日本大震災の復興支援をきっかけに、今も交流が続いているそうです。",kai:"12/1"}
   ],
   nara:[
-    {place:"奈良市",tag:"人・県民性",title:"奈良クラブ",body:"奈良市を拠点にしてるJリーグのサッカークラブで、奈良出身の運営メンバーがいま推してる。",kai:"12/1"}
+    {place:"奈良市",tag:"人・県民性",title:"奈良クラブ",body:"奈良市を拠点にするJリーグのクラブで、奈良出身の運営メンバーがいま推しています。",kai:"12/1"}
   ]
 };
 
@@ -1108,8 +1106,8 @@ function showTooltip(id,clientX,clientY){
   tooltip.style.top=y+"px";
   const preview=l.length
     ? esc(l.slice(0,2).map(c=>c.title).join("・"))+(l.length>2?` ほか${l.length-2}件`:"")
-    : "まだ誰も話してない";
-  tooltip.innerHTML=`<div class="tt-top"><i class="tt-dot" style="background:${r.c}"></i><span>${esc(p.name)}</span><span class="tt-cnt">${l.length?l.length+"件":"まだ空白"}</span></div><p class="tt-body">${preview}</p>`;
+    : "まだ話は出ていません";
+  tooltip.innerHTML=`<div class="tt-top"><i class="tt-dot" style="background:${r.c}"></i><span>${esc(p.name)}</span></div><p class="tt-body">${preview}</p>`;
   tooltip.classList.add("show");
   tooltip.setAttribute("aria-hidden","false");
 }
@@ -1331,11 +1329,11 @@ function paint(){
     const isSel=state.view==="pref"&&state.pref===p.id;
     const dimOther=state.view==="pref"&&!isSel&&!far;
     el.setAttribute("class",(n?"on"+lv:"")+(far?" far":"")+(inr?" in":"")+(dim?" match-dim":"")+(isSel?" is-sel":"")+(dimOther?" dim-other":""));
-    el.setAttribute("aria-label",p.name+(n?`、話が${n}件`:"、まだ話は出てない"));
+    el.setAttribute("aria-label",p.name+(n?`、話が${n}件`:"、まだ話は出ていません"));
     const b=PL[p.id];
     b.className="pl"+(inr?" in":"")+(n?"":" e")+(state.pref===p.id?" sel":"");
     b.innerHTML=`<b>${esc(short(p.name))}</b>`+(n?`<span class="n">${n}</span>`:`<span class="q">？</span>`);
-    b.setAttribute("aria-label",p.name+(n?`、話が${n}件`:"、まだ話は出てない"));
+    b.setAttribute("aria-label",p.name+(n?`、話が${n}件`:"、まだ話は出ていません"));
   });
   hat.innerHTML=hh;
   pins.innerHTML=pinHtml;
@@ -1348,7 +1346,7 @@ function paint(){
   REGIONS.forEach(r=>{
     const ps=inRegion(r.k),f=ps.filter(p=>count(p.id)).length;
     NP[r.k].innerHTML=`<i></i>${esc(r.k)}<small>${f}/${ps.length}</small>`;
-    NP[r.k].setAttribute("aria-label",`${chiho(r.k)}、${ps.length}のうち${f}県に色がついた`);
+    NP[r.k].setAttribute("aria-label",`${chiho(r.k)}、${ps.length}県中${f}県`);
   });
   rail.querySelectorAll(".rb").forEach(b=>{
     const r=RID[b.dataset.r],ps=inRegion(r.k),f=ps.filter(p=>count(p.id)).length;
@@ -1359,7 +1357,6 @@ function paint(){
   const tot=totalStories();
   $("#pnum").textContent=filled;
   $("#plabel").textContent=hasFilter?"条件に合う県":"色がついた都道府県";
-  $("#storyCount").textContent=hasFilter?`${tot}件見つかった`:`${tot}件の話が出てる。あと${47-filled}県でぜんぶ埋まる！`;
   $("#ticks").innerHTML=ORDER.map(id=>`<i${count(id)?` style="background:${R[byId[id].region].c}"`:""}></i>`).join("");
   $("#mListTab").textContent=state.view==="pref"?`${short(byId[state.pref].name)}の話`:`話を読む (${tot})`;
 
@@ -1392,7 +1389,7 @@ function crumbs(){
   if(state.view!=="all")h=state.view==="pref"?`<button type="button" data-to="region">${esc(chiho(state.region))}</button><span class="sp" aria-hidden="true">›</span><b>${esc(byId[state.pref].name)}</b>`:`<b>${esc(chiho(state.region))}</b>`;
   c.innerHTML=h;c.hidden=!h;
   c.querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.to==="all"?{view:"all"}:{view:"region",region:state.region}));
-  $("#hint").textContent=state.view==="all"?"気になる地方や、色がついた県を押してみて":"県を押すと、その県の話が読める";
+  $("#hint").textContent=state.view==="all"?"気になる地方や、色がついた県を押してみてください":"県を押すと、その県の話が読めます";
   $("#hint").style.display=state.view==="pref"?"none":"";
 }
 $("#home").addEventListener("click",()=>go({view:"all"}));
@@ -1430,7 +1427,7 @@ function allStoryList(){
 
 function renderStoryCards(list,q){
   if(!list.length){
-    return `<div class="empty"><p>${q?`「${esc(q)}」の話は、まだ出てないみたい。`:"この条件の話はまだない。"}</p></div>`;
+    return `<div class="empty"><p>${q?`「${esc(q)}」に当てはまる話は見つかりませんでした。`:"この条件の話はまだありません。"}</p></div>`;
   }
   return `<ul class="cards">${list.map(({p,c})=>{
     const r=R[p.region],g=genreOf(c);
@@ -1466,7 +1463,7 @@ function renderSheet(){
     const total=totalStories();
     h=`<div class="stabs" role="tablist" aria-label="表示の切り替え">
         <button type="button" class="stab" role="tab" data-tab="feed" aria-selected="${state.tab==="feed"}">回ごと</button>
-        <button type="button" class="stab" role="tab" data-tab="all" aria-selected="${state.tab==="all"}">ぜんぶの話 (${total})</button>
+        <button type="button" class="stab" role="tab" data-tab="all" aria-selected="${state.tab==="all"}">すべての話 (${total})</button>
         <button type="button" class="stab" role="tab" data-tab="stats" aria-selected="${state.tab==="stats"}">ジャンル・地方別</button>
       </div>`;
 
@@ -1477,10 +1474,10 @@ function renderSheet(){
         if(!rows.length)return;
         const ttl=`${esc(k)}の回で出た話`;
         h+=(first?`<h2>${ttl}</h2>`:`<h3>${ttl}</h3>`)
-          +`<ul class="feed">${rows.map(([id,l])=>`<li><button type="button" data-go="${id}"><i style="background:${R[byId[id].region].c}"></i><span class="fp">${esc(short(byId[id].name))}</span><span class="ft">${l.map(c=>esc(c.title)).join("、")}</span><span class="fc">${l.length}件</span></button></li>`).join("")}</ul>`;
+          +`<ul class="feed">${rows.map(([id,l])=>`<li><button type="button" data-go="${id}"><i style="background:${R[byId[id].region].c}"></i><span class="fp">${esc(short(byId[id].name))}</span><span class="ft">${l.map(c=>esc(c.title)).join("、")}</span></button></li>`).join("")}</ul>`;
         first=false;
       });
-      if(first)h+=`<h2>${state.genre?`「${esc(state.genre)}」の話はまだ出てない`:"まだ話は出てない"}</h2>`;
+      if(first)h+=`<h2>${state.genre?`「${esc(state.genre)}」の話はまだ出ていません`:"まだ話は出ていません"}</h2>`;
     }else if(state.tab==="all"){
       const list=allStoryList();
       h+=`<div class="stream-head">
@@ -1494,7 +1491,7 @@ function renderSheet(){
     }else{
       const gc=GENRES.map(g=>[g,ORDER.reduce((a,id)=>a+(CHARMS[id]||[]).filter(c=>genreOf(c)===g&&(!state.kai||(c.kai||"")===state.kai)&&matchesQuery(byId[id],c)).length,0)]);
       const mx=Math.max(1,...gc.map(x=>x[1]));
-      h+=`<h2>ジャンルごとの話の数</h2><p class="cnt">押すと、そのジャンルだけ表示できる</p>
+      h+=`<h2>ジャンルごとの話の数</h2>
           <div class="gbars" style="margin-top:12px">${gc.map(([g,n])=>`<button type="button" class="gb${state.genre===g.k?" on":""}" data-genre="${esc(state.genre===g.k?"":g.k)}" aria-pressed="${state.genre===g.k}"><span>${esc(g.k)}</span><span class="gt"><i style="width:${(n/mx*100).toFixed(1)}%;background:${g.c}"></i></span><span class="gv">${n}件</span></button>`).join("")}</div>`;
       h+=`<h3>地方ごとの埋まり具合</h3><div class="gbars">${REGIONS.map(r=>{
         const ps=inRegion(r.k),f=ps.filter(p=>count(p.id)).length;
@@ -1506,20 +1503,19 @@ function renderSheet(){
     const filtered=ps.filter(p=>state.regFilter==="all"?true:state.regFilter==="filled"?count(p.id)>0:count(p.id)===0);
     h=tomap+`<h2>${esc(chiho(r.k))}</h2>
       <div class="reg-bar">
-        <span class="cnt" style="margin:0">${ps.length===1?(f?"色がついた":"まだ空白"):`${ps.length}県のうち<b>${f}</b>県に色がついた`}</span>
         <div class="seg" role="group" aria-label="県の絞り込み">
           <button type="button" data-rf="all" aria-pressed="${state.regFilter==="all"}">すべて</button>
           <button type="button" data-rf="filled" aria-pressed="${state.regFilter==="filled"}">話あり (${f})</button>
-          <button type="button" data-rf="empty" aria-pressed="${state.regFilter==="empty"}">まだ空白 (${ps.length-f})</button>
+          <button type="button" data-rf="empty" aria-pressed="${state.regFilter==="empty"}">話なし (${ps.length-f})</button>
         </div>
       </div>`;
     if(filtered.length){
       h+=`<ul class="rows">${filtered.map(p=>{
         const l=items(p.id);
-        return `<li><button type="button" class="row" data-go="${p.id}">${sil(p.id,"ms",r.c)}<span class="rn"><b>${esc(p.name)}</b><span class="${l.length?"has":""}">${l.length?l.length+"件":"まだ空白"}</span></span>${l.length?`<span class="rtt">${l.slice(0,3).map(c=>esc(c.title)).join("、")+(l.length>3?` ほか${l.length-3}件`:"")}</span>`:""}</button></li>`;
+        return `<li><button type="button" class="row" data-go="${p.id}">${sil(p.id,"ms",r.c)}<span class="rn"><b>${esc(p.name)}</b></span>${l.length?`<span class="rtt">${l.slice(0,3).map(c=>esc(c.title)).join("、")+(l.length>3?`ほか${l.length-3}件`:"")}</span>`:""}</button></li>`;
       }).join("")}</ul>`;
     }else{
-      h+=`<div class="empty"><p>当てはまる県はない。</p></div>`;
+      h+=`<div class="empty"><p>当てはまる県はありません。</p></div>`;
     }
   }else{
     const p=byId[state.pref],r=R[p.region],all=CHARMS[p.id]||[],l=items(p.id);
@@ -1532,20 +1528,19 @@ function renderSheet(){
         </div>
         <button type="button" class="mini-btn" data-copy-link="${p.id}">リンクをコピー</button>
       </div>
-      <div class="ph" style="--c:${r.c}"><div class="sil-box">${sil(p.id,"sil",r.c)}</div><div><button type="button" class="rtag" data-region="${r.id}" style="--c:${r.c}">${esc(chiho(r.k))}</button><h2>${esc(p.name)}</h2><p class="cnt">${all.length?`話が${all.length}件出てる`:"まだ話は出てない"}</p></div></div>`;
+      <div class="ph" style="--c:${r.c}"><div class="sil-box">${sil(p.id,"sil",r.c)}</div><div><button type="button" class="rtag" data-region="${r.id}" style="--c:${r.c}">${esc(chiho(r.k))}</button><h2>${esc(p.name)}</h2></div></div>`;
     if(l.length){
       h+=`<ol class="charms">${l.map((c,idx)=>{
         const g=genreOf(c);
         return `<li><div class="tags"><span class="cidx">${String(idx+1).padStart(2,"0")}</span>${c.place?`<span class="pn">${esc(c.place)}</span>`:""}<span class="gn" style="--g:${g.c}">${esc(g.k)}</span>${c.kai?`<span class="kai">${esc(c.kai)}の回</span>`:""}</div><h4>${esc(c.title)}</h4>${c.body?`<p>${esc(c.body)}</p>`:""}</li>`;
       }).join("")}</ol>`;
     }else if(all.length){
-      h+=`<div class="empty"><p>この条件の話は、この県ではまだ出てない。</p></div>`;
+      h+=`<div class="empty"><p>この県では、この条件の話はまだ出ていません。</p></div>`;
     }else{
-      h+=`<div class="empty"><p>まだ誰もこの県の話をしてない。出身の人や行ったことがある人がいたら、次の会でぜひ教えて！</p></div>`;
+      h+=`<div class="empty"><p>この県の話はまだ出ていません。出身の人や行ったことがある人は、次の会でぜひ聞かせてください！</p></div>`;
     }
     const miss=GENRES.filter(g=>!all.some(c=>genreOf(c)===g));
     if(all.length&&miss.length&&!state.genre){
-      h+=`<div class="miss"><span>まだ出てないジャンル</span>${miss.map(g=>`<span class="pill">${esc(g.k)}</span>`).join("")}</div>`;
     }
     if(sib.length>1){
       h+=`<h3>${esc(chiho(r.k))}のほかの県</h3><div class="sibs">${sib.map(q=>`<button type="button" class="sb${q.id===p.id?" cur":""}${count(q.id)?" on":""}" data-go="${q.id}" style="--c:${r.c}"${q.id===p.id?' aria-current="true"':""}>${esc(short(q.name))}</button>`).join("")}</div>`;
@@ -1564,7 +1559,7 @@ sheet.addEventListener("click",e=>{
   else if(t.dataset.rf){state.regFilter=t.dataset.rf;renderSheet()}
   else if(t.dataset.copyLink){
     const url=location.href.split("#")[0]+"#"+t.dataset.copyLink;
-    copyText(url,`${byId[t.dataset.copyLink].name}のリンクをコピーした`);
+    copyText(url,`${byId[t.dataset.copyLink].name}のリンクをコピーしました`);
   }
   else if(t.hasAttribute("data-home")){go({view:"all"});if(narrow.matches)setMobilePane("map")}
   else if(t.hasAttribute("data-tomap")){if(narrow.matches)setMobilePane("map");else box.scrollIntoView({behavior:reduce.matches?"auto":"smooth",block:"start"})}
@@ -1573,13 +1568,13 @@ sheet.addEventListener("click",e=>{
 /* 47マス */
 function renderBoard(){
   const hasFilter=Boolean(state.genre||state.query.trim());
-  let h=`<div class="tintro"><h2>47都道府県ぜんぶ</h2><p>色がついてる県は話が出たところで、点線の県はまだ空いてる。押すとその県の話が開く。</p></div>`;
+  let h=`<div class="tintro"><h2>47都道府県</h2></div>`;
   h+=REGIONS.map(r=>{
     const ps=inRegion(r.k),fr=ps.filter(p=>count(p.id)).length;
     return `<div class="tg"><h3><i style="background:${r.c}"></i>${esc(r.k)}<span>${fr}/${ps.length}</span></h3><div class="tl">${ps.map(p=>{
       const n=count(p.id),[x,y]=TILE[p.id];
       const dim=hasFilter&&!n;
-      return `<button type="button" class="t${n?" on":""}${dim?" dim":""}${state.pref===p.id?" sel":""}" data-go="${p.id}" style="--gc:${x+1};--gr:${y+1};--c:${r.c}" aria-label="${esc(p.name)}、${n?`話が${n}件`:"まだ話は出てない"}"><b>${esc(short(p.name))}</b><span>${n?n+"件":"？"}</span></button>`;
+      return `<button type="button" class="t${n?" on":""}${dim?" dim":""}${state.pref===p.id?" sel":""}" data-go="${p.id}" style="--gc:${x+1};--gr:${y+1};--c:${r.c}" aria-label="${esc(p.name)}、${n?`話が${n}件`:"まだ話は出ていません"}"><b>${esc(short(p.name))}</b><span>${n?n+"件":"？"}</span></button>`;
     }).join("")}</div></div>`;
   }).join("");
   h+=`<div class="tleg" aria-hidden="true">${REGIONS.map(r=>{const ps=inRegion(r.k);return `<span><i style="background:${r.c}"></i>${esc(r.k)}<b>${ps.filter(p=>count(p.id)).length}/${ps.length}</b></span>`}).join("")}</div>`;
