@@ -15,10 +15,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2a6db5">
+<meta name="theme-color" content="#d6ecfa">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
    地域を想う会 47都道府県 魅力マップ（閲覧・検索特化版）
@@ -653,6 +653,100 @@ mark{background:#fff099;color:#14202f;border-radius:2px;padding:0 2px}
   .rail{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stab{font-size:12px;padding:7px 2px}
 }
+/* ---------- パステルテーマ ---------- */
+:root{
+  --bg:light-dark(#fffaf7,#171b2e);
+  --ink:light-dark(#2f3651,#eef0f8);
+  --sub:light-dark(#686f8c,#b6bbd2);
+  --sea:light-dark(#d6ecfa,#222b4a);
+  --sea2:light-dark(#c3e2f6,#1a2241);
+  --sea-glass:light-dark(rgba(255,255,255,.88),rgba(30,38,66,.92));
+  --land:light-dark(#ffffff,#2d3759);
+  --coast:light-dark(#8392b6,#8f9bc4);
+  --sheet:light-dark(#ffffff,#222a46);
+  --rule:light-dark(#f1e7ef,#353f62);
+  --hole:light-dark(#b5bad0,#707a9e);
+  --soft:light-dark(#fdf2f6,#2a3253);
+  --soft2:light-dark(#fbe4ed,#333c60);
+  --far:light-dark(#e5f0f8,#262f50);
+  --farln:light-dark(#cad9e8,#3b4669);
+  --on:#2f3651;
+  --accent:light-dark(#f58cab,#ffadc3);
+  --pick:light-dark(#ffd1de,#ffadc3);
+  --chip:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.07));
+  --chipln:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.12));
+  --gridc:light-dark(rgba(255,255,255,.42),rgba(255,255,255,.06));
+  --disp:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+  --shadow-sm:0 2px 8px rgba(120,110,160,.12);
+  --shadow-md:0 10px 28px rgba(120,110,160,.20);
+}
+.top{color:var(--ink)}
+.sub,.sc .sc-sub{color:var(--sub);opacity:1}
+.big span{opacity:.7}
+.ticks i{background:light-dark(rgba(47,54,81,.12),rgba(255,255,255,.14))}
+.dock{background:var(--chip);border:1.5px solid var(--chipln);border-radius:20px}
+.search-box input{border-radius:999px;border:1.5px solid light-dark(#efe3ec,transparent);box-shadow:none}
+.kai-sel{background-color:var(--sheet);border:1.5px solid var(--rule);color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238a8fa8' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
+.kai-sel.on{background-color:var(--pick);border-color:var(--pick);color:var(--on)}
+.dock-label{color:var(--sub)}
+.gp{background:var(--sheet);border:1.5px solid var(--rule);color:var(--ink)}
+.gp .dot{box-shadow:none}
+.gp:hover{background:var(--soft)}
+.gp[aria-pressed="true"]{background:var(--pick);border-color:var(--pick);color:var(--on)}
+.gp[aria-pressed="true"] .gc{color:var(--on)}
+.active-bar{background:light-dark(#fff4c9,#3a3654);border:1.5px solid light-dark(#ffe18a,#5a5280);color:var(--ink);border-radius:14px}
+.active-bar strong{color:var(--ink)}
+.reset-btn{background:var(--sheet);color:var(--ink);border:1.5px solid var(--rule)}
+.m-switch{background:var(--chip);border:1.5px solid var(--chipln);border-radius:999px}
+.m-switch button{color:var(--sub);border-radius:999px}
+.m-switch button[aria-selected="true"]{background:var(--sheet);color:var(--ink)}
+.gpills-wrap::after{display:none}
+.mapbox{background:var(--sea2);border-radius:24px;box-shadow:inset 0 0 0 1.5px var(--chipln)}
+#grat line{stroke:var(--gridc);stroke-opacity:1}
+#land path{stroke-width:.9px}
+#land path.on.lv1{fill:color-mix(in srgb,var(--c) 55%,var(--land))}
+#land path.on.lv3{fill:color-mix(in srgb,var(--c) 72%,#8a5a9e);stroke:var(--coast);stroke-width:1px}
+#land text{fill:var(--sub);opacity:1}
+#okf{stroke:var(--coast)}
+#selw{filter:drop-shadow(0 0 8px rgba(245,140,171,.75))}
+#selk{stroke:#2f3651}
+.rip-c{stroke:var(--accent)}
+.pin-dot{fill:#2f3651}
+.pin-hot{fill:#ffe38f;stroke:#2f3651}
+.pin-num{fill:#2f3651;font-family:var(--disp)}
+.lead line{stroke:var(--coast);stroke-opacity:.9}
+.lead circle{fill:var(--coast)}
+.np,.pl{font-family:var(--disp);color:#2f3651}
+.np small{color:#686f8c}
+.np:hover,.np.hot,.pl:hover{background:#fff0f5}
+.pl .n{background:#2f3651}
+.pl.sel{background:#2f3651}
+.pl.sel .n{background:#ffe38f;color:#2f3651}
+.crumbs,.hint,.map-status{color:var(--ink);border-radius:999px}
+.crumbs button{color:var(--ink)}
+.home{border-radius:999px;font-family:var(--disp)}
+.tooltip{border-radius:14px}
+.rb{background:var(--chip);border:1.5px solid var(--chipln);color:var(--ink);border-radius:16px}
+.rb .rt i{background:light-dark(rgba(47,54,81,.12),rgba(255,255,255,.14))}
+.rb:hover,.rb.hot{background:var(--sheet)}
+.rb[aria-current="true"]{background:var(--sheet);color:var(--ink);border-color:var(--accent)}
+.rb[aria-current="true"] .rt i:not(.on){background:light-dark(#ece6ef,#3b4568)}
+.sheet{border-radius:24px}
+.stabs,.sort-pills,.seg{border-radius:999px}
+.stab,.sort-pills button,.seg button{border-radius:999px}
+.card{border-radius:18px;border-width:1.5px}
+.card:hover{border-color:var(--pick)}
+.ph{border-radius:18px;border-left:0;background:color-mix(in srgb,var(--c) 22%,var(--sheet))}
+.sil-box{border-radius:14px}
+.mini-btn,.snav button,.sb{border-radius:999px}
+.t{border-radius:12px}
+.rtag,.card-pref{font-family:var(--disp)}
+.pn{border-radius:999px;padding:2px 10px}
+.feed button,.row,.gb{border-radius:12px}
+mark{background:#ffe38f;color:#2f3651}
+.toast{background:#2f3651}
+.big,.sheet h2,.tintro h2,h1{font-family:var(--disp);letter-spacing:0}
+
 /* ---------- スマホ：アプリのように1画面に収める ---------- */
 @media(max-width:920px) and (min-height:540px){
   html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -762,7 +856,7 @@ mark{background:#fff099;color:#14202f;border-radius:2px;padding:0 2px}
           </div>
           <div class="ov ovbl">
             <div class="map-status" aria-hidden="true">
-              <span><span class="sw-scale"><i style="background:color-mix(in srgb,#f28b30 62%,#fff)"></i><i style="background:#f28b30"></i><i style="background:color-mix(in srgb,#f28b30 78%,#14202f)"></i></span>1件・2〜4件・5件〜</span>
+              <span><span class="sw-scale"><i style="background:color-mix(in srgb,#ffb784 55%,#fff)"></i><i style="background:#ffb784"></i><i style="background:color-mix(in srgb,#ffb784 72%,#8a5a9e)"></i></span>1件・2〜4件・5件〜</span>
               <span><i class="sw-dot off"></i>未記録</span>
             </div>
           </div>
@@ -794,23 +888,23 @@ const PREFS=[{"id":"aichi","name":"愛知県","region":"中部","path":"m 260.23
 
 /* ===== 地方 ===== */
 const REGIONS=[
-  {k:"北海道",id:"hokkaido-chiho",c:"#5ec2e6"},
-  {k:"東北",id:"tohoku",c:"#3dbb7e"},
-  {k:"関東",id:"kanto",c:"#f28b30"},
-  {k:"中部",id:"chubu",c:"#f2c230"},
-  {k:"近畿",id:"kinki",c:"#ee6b8b"},
-  {k:"中国",id:"chugoku",c:"#a78bf0"},
-  {k:"四国",id:"shikoku",c:"#2fc0b0"},
-  {k:"九州・沖縄",id:"kyushu",c:"#f47458"}
+  {k:"北海道",id:"hokkaido-chiho",c:"#8fd3f0"},
+  {k:"東北",id:"tohoku",c:"#8fdcb0"},
+  {k:"関東",id:"kanto",c:"#ffb784"},
+  {k:"中部",id:"chubu",c:"#ffdb7a"},
+  {k:"近畿",id:"kinki",c:"#ffa9c2"},
+  {k:"中国",id:"chugoku",c:"#c7b2ff"},
+  {k:"四国",id:"shikoku",c:"#86dccf"},
+  {k:"九州・沖縄",id:"kyushu",c:"#ffa594"}
 ];
 
 /* ===== ジャンル ===== */
 const GENRES=[
-  {k:"食べもの",c:"#e8452c"},
-  {k:"観光地・自然",c:"#2e9e6a"},
-  {k:"祭り・文化",c:"#6a5ae0"},
-  {k:"人・県民性",c:"#2f7fd8"},
-  {k:"名産品・工芸",c:"#b8650f"}
+  {k:"食べもの",c:"#f2766a"},
+  {k:"観光地・自然",c:"#4fbf87"},
+  {k:"祭り・文化",c:"#9a86f0"},
+  {k:"人・県民性",c:"#5fa4ee"},
+  {k:"名産品・工芸",c:"#d9a05b"}
 ];
 const OTHER={k:"その他",c:"#6b7280"};
 
