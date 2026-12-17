@@ -217,7 +217,7 @@ h1{font:900 clamp(24px,3.3vw,39px)/1.12 var(--disp);letter-spacing:-.01em;margin
 /* ---------- Mobile Mode Switcher ---------- */
 .m-switch{
   display:none;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:4px;
   padding:4px;
   margin-bottom:12px;
@@ -747,6 +747,27 @@ mark{background:#ffe38f;color:#2f3651}
 .toast{background:#2f3651}
 .big,.sheet h2,.tintro h2,h1{font-family:var(--disp);letter-spacing:0}
 
+/* ---------- 1画面レイアウト（パソコン・iPad） ---------- */
+.credit{position:absolute;right:10px;bottom:8px;margin:0;font-size:10.5px;line-height:1.3;color:var(--ink);opacity:.55;pointer-events:none;z-index:5;text-align:right}
+@media(min-width:921px) and (min-height:560px){
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column;height:100dvh}
+  .band.top{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-bottom:clamp(14px,2vw,22px)}
+  .band.top>.wrap{flex:1 1 auto;min-height:0;width:100%;display:flex;flex-direction:column}
+  .head{flex:none;margin-bottom:12px}
+  .dock{flex:none;margin-bottom:12px}
+  .stage{flex:1 1 auto;min-height:0;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+  .mapcol{position:static;min-height:0;display:flex;flex-direction:column}
+  .mapbox{flex:1 1 auto;height:auto;min-height:0}
+  .rail{flex:none}
+  .sheet{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+}
+@media(min-width:921px) and (max-width:1180px) and (min-height:560px){
+  .rail{display:flex;overflow-x:auto;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rb{flex:0 0 auto;min-width:96px}
+}
+
 /* ---------- スマホ：アプリのように1画面に収める ---------- */
 @media(max-width:920px) and (min-height:540px){
   html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -781,6 +802,7 @@ mark{background:#ffe38f;color:#2f3651}
   body[data-mpane="board"] .stage{display:none}
   body[data-mpane="board"] .board{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:max(16px,env(safe-area-inset-bottom))}
 }
+@media(min-width:601px) and (max-width:920px) and (min-height:540px){h1{font-size:28px}.big{font-size:32px}.sc p{font-size:13px;max-width:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -824,7 +846,6 @@ mark{background:#ffe38f;color:#2f3651}
     <nav class="m-switch" id="mSwitch" role="tablist" aria-label="表示の切り替え">
       <button type="button" role="tab" data-mp="map" aria-selected="true">地図</button>
       <button type="button" role="tab" data-mp="list" aria-selected="false" id="mListTab">話を読む</button>
-      <button type="button" role="tab" data-mp="board" aria-selected="false">47県一覧</button>
     </nav>
 
     <div class="stage">
@@ -858,6 +879,7 @@ mark{background:#ffe38f;color:#2f3651}
               <span><i class="sw-dot off"></i>話なし</span>
             </div>
           </div>
+          <p class="credit">地図の形：@svg-maps/japan（Victor Cazanave, CC BY 4.0）</p>
           <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
         </div>
         <div class="rail" id="rail" aria-label="地方を選ぶ"></div>
@@ -868,15 +890,6 @@ mark{background:#ffe38f;color:#2f3651}
   </div>
 </div>
 
-<section class="band board">
-  <div class="wrap">
-    <div class="tmap" id="tmap"></div>
-    <div class="foot">
-      <p>地域を想う会は、毎月第1・第3火曜にオンラインで集まっています。</p>
-      <p>地図の形：@svg-maps/japan（Victor Cazanave、CC BY 4.0）</p>
-    </div>
-  </div>
-</section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1567,6 +1580,7 @@ sheet.addEventListener("click",e=>{
 
 /* 47マス */
 function renderBoard(){
+  if(!document.getElementById("tmap"))return;
   const hasFilter=Boolean(state.genre||state.query.trim());
   let h=`<div class="tintro"><h2>47都道府県</h2></div>`;
   h+=REGIONS.map(r=>{
@@ -1578,9 +1592,9 @@ function renderBoard(){
     }).join("")}</div></div>`;
   }).join("");
   h+=`<div class="tleg" aria-hidden="true">${REGIONS.map(r=>{const ps=inRegion(r.k);return `<span><i style="background:${r.c}"></i>${esc(r.k)}<b>${ps.filter(p=>count(p.id)).length}/${ps.length}</b></span>`}).join("")}</div>`;
-  $("#tmap").innerHTML=h;
+  const tm=$("#tmap");if(tm)tm.innerHTML=h;
 }
-$("#tmap").addEventListener("click",e=>{
+$("#tmap")?.addEventListener("click",e=>{
   const t=e.target.closest("[data-go]");if(!t)return;
   const id=t.dataset.go;
   go({view:"pref",region:byId[id].region,pref:id},{openMap:true});
