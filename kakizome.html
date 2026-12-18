@@ -59,7 +59,7 @@ function seg(s,i,W){
 }
 function drawStroke(s,W){
   ctx.strokeStyle="#1d1d22";ctx.fillStyle="#1d1d22";ctx.lineCap="round";ctx.lineJoin="round";
-  const p0=s.p[0];ctx.beginPath();ctx.arc(p0.x*W,p0.y*W*4/3,p0.w*W/2,0,7);ctx.fill();
+  const p0=s.p[0];ctx.beginPath();ctx.arc(p0.x*W,p0.y*W*4/3,p0.w*W*.42,0,7);ctx.fill();
   for(let i=1;i<s.p.length;i++)seg(s,i,W);
 }
 function redraw(){
@@ -78,7 +78,7 @@ cv.addEventListener("pointermove",e=>{
   const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<.002)return;
   const v=d/Math.max(8,now-q.t)*1000;
   const pr=e.pressure&&e.pointerType==="pen"?.4+e.pressure:1;
-  const target=Math.max(.006,Math.min(.04,.034-v*.012))*size*pr;
+  const target=Math.max(.011,Math.min(.04,.036-v*.009))*size*pr;
   p.w=q.w+(target-q.w)*.35;p.t=now;cur.p.push(p);
   seg(cur,cur.p.length-1,cv.width);
 });
@@ -101,14 +101,16 @@ document.getElementById("save").onclick=()=>{
   if(nm){c.fillStyle="#1d1d22";c.font='700 54px "Zen Maru Gothic",sans-serif';c.textAlign="right";
     [...nm].forEach((ch,i)=>c.fillText(ch,W-70,H-90-(nm.length-1-i)*62));
     c.fillStyle="#c8323c";c.fillRect(W-122,H-72,56,56);c.fillStyle="#fff";c.font='700 30px sans-serif';c.textAlign="center";c.fillText([...nm][0],W-94,H-33)}
-  o.toBlob(b=>{blob=b;document.getElementById("out").src=URL.createObjectURL(b);document.getElementById("done").classList.add("show")},"image/png");
+  const url=o.toDataURL("image/png");
+  document.getElementById("out").src=url;document.getElementById("done").classList.add("show");
+  fetch(url).then(r=>r.blob()).then(x=>blob=x).catch(()=>{});
 };
 document.getElementById("back").onclick=()=>document.getElementById("done").classList.remove("show");
 document.getElementById("share").onclick=async()=>{
-  if(!blob)return;
+  if(!blob){const a=document.createElement("a");a.href=document.getElementById("out").src;a.download="kakizome.png";a.click();return}
   const f=new File([blob],"kakizome.png",{type:"image/png"});
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){return}
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kakizome.png";a.click();
+  const a=document.createElement("a");a.href=document.getElementById("out").src;a.download="kakizome.png";a.click();
 };
 new ResizeObserver(fit).observe(paper);
 }
