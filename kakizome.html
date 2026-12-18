@@ -71,11 +71,11 @@ function fit(){
 }
 function seg(s,i,W){
   const a=s.p[i-1],b=s.p[i];
-  ctx.lineWidth=b.w*W;ctx.beginPath();ctx.moveTo(a.x*W,a.y*W*4/3);ctx.lineTo(b.x*W,b.y*W*4/3);ctx.stroke();
+  ctx.lineWidth=b.w*W;ctx.beginPath();ctx.moveTo(a.x*W,a.y*W);ctx.lineTo(b.x*W,b.y*W);ctx.stroke();
 }
 function drawStroke(s,W){
   ctx.strokeStyle="#1d1d22";ctx.fillStyle="#1d1d22";ctx.lineCap="round";ctx.lineJoin="round";
-  const p0=s.p[0];ctx.beginPath();ctx.arc(p0.x*W,p0.y*W*4/3,p0.w*W*.42,0,7);ctx.fill();
+  const p0=s.p[0];ctx.beginPath();ctx.arc(p0.x*W,p0.y*W,p0.w*W*.42,0,7);ctx.fill();
   for(let i=1;i<s.p.length;i++)seg(s,i,W);
 }
 function redraw(){
