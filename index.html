@@ -747,6 +747,33 @@ mark{background:#ffe38f;color:#2f3651}
 .toast{background:#2f3651}
 .big,.sheet h2,.tintro h2,h1{font-family:var(--disp);letter-spacing:0}
 
+/* ---------- 市町村の地図 ---------- */
+.muni{position:absolute;inset:0;width:100%;height:100%;display:block;background:var(--sea2);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;z-index:3;touch-action:manipulation}
+.muni.show{opacity:1;visibility:visible}
+.muni path{fill:var(--land);stroke:var(--coast);stroke-width:.8px;stroke-linejoin:round;vector-effect:non-scaling-stroke;fill-rule:evenodd;transition:fill .2s}
+.muni path:hover{fill:color-mix(in srgb,var(--c) 18%,var(--land))}
+.muni path.on{fill:color-mix(in srgb,var(--c) 70%,var(--land));cursor:pointer}
+.muni path.on.lv2{fill:var(--c)}
+.muni path.on.lv3{fill:color-mix(in srgb,var(--c) 72%,#8a5a9e)}
+.muni path.on:hover{fill:color-mix(in srgb,var(--c) 82%,#fff)}
+.muni path.sel{stroke:#2f3651;stroke-width:2.6px}
+.muni path.dim{opacity:.45}
+.muni .mdot{fill:#2f3651;stroke:#fff;stroke-width:1.5px;vector-effect:non-scaling-stroke;pointer-events:none}
+.mlabels{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0;transition:opacity .3s}
+.mlabels.show{opacity:1}
+.ml{position:absolute;left:0;top:0;pointer-events:auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font:700 13px/1 var(--disp);color:#2f3651;background:#fff;border:0;border-radius:999px;padding:6px 8px 6px 10px;cursor:pointer;box-shadow:var(--shadow-sm)}
+.ml::before{content:"";position:absolute;inset:-5px}
+.ml .n{min-width:20px;height:20px;border-radius:10px;background:#2f3651;color:#fff;font-size:12px;display:grid;place-items:center;padding:0 5px;font-variant-numeric:tabular-nums}
+.ml:hover{background:#fff0f5}
+.ml.sel{background:#2f3651;color:#fff}
+.ml.sel .n{background:#ffe38f;color:#2f3651}
+.mapbox.muni-on .labels,.mapbox.muni-on .lead{visibility:hidden}
+.cityf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 0;padding:9px 12px;border-radius:14px;background:color-mix(in srgb,var(--c) 22%,var(--sheet));font-size:14px;font-weight:700}
+.cityf button{margin-left:auto;border:1.5px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.cities{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.cities button{border:0;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--c) 30%,var(--sheet));color:var(--ink);cursor:pointer}
+.cities button[aria-pressed="true"]{background:#2f3651;color:#fff}
+
 /* ---------- UI調整 ---------- */
 .gp:disabled{opacity:.45;cursor:default}
 .gp:disabled:hover{background:var(--sheet)}
@@ -759,7 +786,7 @@ mark{background:#ffe38f;color:#2f3651}
 }
 
 /* ---------- 1画面レイアウト（パソコン・iPad） ---------- */
-.credit{position:absolute;right:10px;bottom:8px;margin:0;font-size:10.5px;line-height:1.3;color:var(--ink);opacity:.55;pointer-events:none;z-index:5;text-align:right}
+.credit{position:absolute;right:10px;bottom:8px;max-width:calc(100% - 290px);margin:0;font-size:10px;line-height:1.3;color:var(--ink);opacity:.55;pointer-events:none;z-index:5;text-align:right}
 @media(min-width:921px) and (min-height:560px){
   html,body{height:100%;overflow:hidden}
   body{display:flex;flex-direction:column;height:100dvh}
@@ -807,13 +834,14 @@ mark{background:#ffe38f;color:#2f3651}
   .rb{flex:0 0 auto;min-width:92px;min-height:46px;padding:6px 8px}
   .sheet{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:12px}
   body[data-mpane="map"][data-view="pref"] .mapcol{flex:0 0 auto}
-  body[data-mpane="map"][data-view="pref"] .mapbox{flex:none;height:38dvh}
+  body[data-mpane="map"][data-view="pref"] .mapbox{flex:none;height:44dvh}
   body[data-mpane="map"][data-view="pref"] .sheet .snav{display:none}
   body[data-mpane="board"] .band.top{flex:none}
   body[data-mpane="board"] .stage{display:none}
   body[data-mpane="board"] .board{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:max(16px,env(safe-area-inset-bottom))}
 }
 @media(min-width:601px) and (max-width:920px) and (min-height:540px){h1{font-size:28px}.big{font-size:32px}.sc p{font-size:13px;max-width:none}}
+@media(max-width:600px){.credit{left:10px;max-width:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -875,6 +903,8 @@ mark{background:#ffe38f;color:#2f3651}
             <g id="pins"></g>
             <g id="ripple"></g>
           </svg>
+          <svg id="muni" class="muni" aria-label="市町村の地図"></svg>
+          <div class="mlabels" id="mlabels"></div>
           <div class="labels" id="labels" data-mode="all"></div>
           <svg class="lead" id="lead" aria-hidden="true"></svg>
           <div class="ov ovtl">
@@ -890,7 +920,7 @@ mark{background:#ffe38f;color:#2f3651}
               <span><i class="sw-dot off"></i>話なし</span>
             </div>
           </div>
-          <p class="credit">地図の形：@svg-maps/japan（Victor Cazanave, CC BY 4.0）</p>
+          <p class="credit">地図：@svg-maps/japan（Victor Cazanave, CC BY 4.0）、「国土数値情報（行政区域データ）」（国土交通省）を加工</p>
           <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
         </div>
         <div class="rail" id="rail" aria-label="地方を選ぶ"></div>
@@ -938,37 +968,66 @@ const OTHER={k:"その他",c:"#6b7280"};
 const SHEET_CSV_URL="https://docs.google.com/spreadsheets/d/1Q7gOTC4m6EghdsVHjTU_nYVzj-L7J5hQBYARjvsK79w/gviz/tq?tqx=out:csv&headers=1&sheet=%E3%83%87%E3%83%BC%E3%82%BF";
 
 /* ===== 開催回 ===== */
-const KAI=["12/1"];
+const KAI=["12/1","12/15"];
 
 /* ===== データ ===== */
 const CHARMS={
-  okayama:[
-    {place:"西粟倉村",tag:"人・県民性",title:"合併しなかった村",body:"人口は1,250人ほどで、そのうち2割以上が移住してきた人だそうです。村の9割以上は山です。",kai:"12/1"},
-    {place:"西粟倉村",tag:"人・県民性",title:"役場の動きが速い",body:"イベントに出たいと相談したら、2日後くらいにはOKが出たそうです。",kai:"12/1"},
-    {place:"西粟倉村",tag:"人・県民性",title:"村の木でできた役場",body:"庁舎の9割以上に村の木を使っています。図書館や無料のコワーキングスペースもあって、役場で作業していると村の人が話しかけてくれるそうです。",kai:"12/1"},
-    {place:"西粟倉村",tag:"観光地・自然",title:"薪で沸かす冷泉の温泉宿",body:"湧いている水は14度くらいしかないので、山に捨てられるはずだった木を買い取って、薪で沸かしています。",kai:"12/1"},
-    {place:"西粟倉村",tag:"観光地・自然",title:"卵型のサウナ",body:"世界に5つしかない卵型のサウナがあって、出たらそのまま目の前の川に飛び込めます。",kai:"12/1"},
-    {place:"西粟倉村",tag:"人・県民性",title:"百年の森構想",body:"50年前から50年後まで森を守り、森と一緒に村を続けていこうという考え方です。村のあちこちにこの言葉が書いてあります。",kai:"12/1"},
-    {place:"西粟倉村",tag:"観光地・自然",title:"大阪から行ける",body:"大阪から車で1時間45分くらいです。特急スーパーはくとなら、隣町まで2時間半くらいで行けます。兵庫と鳥取との県境にある村です。",kai:"12/1"}
+  iwate:[
+    {"place": "陸前高田市", "tag": "祭り・文化", "title": "奇跡の一本松", "body": "横浜で開かれるGREEN×EXPO 2027にも来るそうです。月に2回、陸前高田に通っている参加者もいます。", "kai": "12/1", "city": "陸前高田市"}
   ],
-  tottori:[
-    {place:"智頭町・若桜町",tag:"観光地・自然",title:"智頭急行と若桜鉄道",body:"智頭急行は電化されていないので、気動車（いわゆる汽車）が走っています。1両だけの車両がかわいかったという話や、近くの恋山形駅の話も出ました。",kai:"12/1"}
+  miyagi:[
+    {"place": "仙台市", "tag": "祭り・文化", "title": "どんと祭", "body": "大崎八幡宮のどんと祭は、正月飾りをお焚き上げする行事です。", "kai": "12/15", "city": "仙台市"}
   ],
-  tokushima:[
-    {place:"徳島市",tag:"祭り・文化",title:"阿波おどり",body:"徳島出身の人が自己紹介したとたん、「阿波おどり！」と声が上がりました。",kai:"12/1"},
-    {place:"徳島空港（松茂町）",tag:"食べもの",title:"徳島ラーメン",body:"徳島空港で食べたことがある人がいました。",kai:"12/1"}
+  akita:[
+    {"place": "潟上市", "tag": "食べもの", "title": "日本酒「太平山」", "body": "潟上市の近くに酒蔵がある日本酒として話に出ました。", "kai": "12/15", "city": "潟上市"},
+    {"place": "秋田市", "tag": "祭り・文化", "title": "太平山三吉神社", "body": "秋田市にある神社です。近いうちに実際に行ってみる参加者もいます。", "kai": "12/15", "city": "秋田市"}
+  ],
+  chiba:[
+    {"place": "銚子市", "tag": "観光地・自然", "title": "犬吠埼の初日の出", "body": "日本一早く初日の出が見られる場所として、犬吠埼の名前が挙がりました。", "kai": "12/15", "city": "銚子市"}
+  ],
+  tokyo:[
+    {"tag": "観光地・自然", "title": "明治神宮と浅草寺", "body": "初詣の行き先として、明治神宮と浅草寺の名前が出ました。", "kai": "12/15", "city": "渋谷区、台東区"}
   ],
   gifu:[
-    {tag:"食べもの",title:"岐阜タンメン",body:"岐阜出身の人が好きな食べ物に挙げると、「岐阜タンメン、私も好き！」という声が続きました。",kai:"12/1"}
+    {"tag": "食べもの", "title": "岐阜タンメン", "body": "岐阜出身の人が好きな食べ物に挙げると、「岐阜タンメン、私も好き！」という声が続きました。", "kai": "12/1"}
   ],
-  iwate:[
-    {place:"陸前高田市",tag:"祭り・文化",title:"奇跡の一本松",body:"横浜で開かれるGREEN×EXPO 2027にも来るそうです。月に2回、陸前高田に通っている参加者もいます。",kai:"12/1"}
+  shizuoka:[
+    {"tag": "食べもの", "title": "焼き餅のすまし雑煮", "body": "すまし汁に、焼いたお餅を入れるお雑煮です。", "kai": "12/15"}
   ],
   aichi:[
-    {place:"名古屋市",tag:"人・県民性",title:"陸前高田との交流",body:"名古屋市と陸前高田市は、東日本大震災の復興支援をきっかけに、今も交流が続いているそうです。",kai:"12/1"}
+    {"place": "名古屋市", "tag": "人・県民性", "title": "陸前高田との交流", "body": "名古屋市と陸前高田市は、東日本大震災の復興支援をきっかけに、今も交流が続いているそうです。", "kai": "12/1", "city": "名古屋市"}
+  ],
+  hyogo:[
+    {"place": "丹波地域", "tag": "食べもの", "title": "丹波の黒豆", "body": "おせちの黒豆といえば丹波の黒豆、という声がありました。", "kai": "12/15", "city": "丹波篠山市、丹波市"},
+    {"tag": "食べもの", "title": "具だくさんのお雑煮", "body": "白だしに具をたくさん入れるお雑煮だそうです。", "kai": "12/15"}
   ],
   nara:[
-    {place:"奈良市",tag:"人・県民性",title:"奈良クラブ",body:"奈良市を拠点にするJリーグのクラブで、奈良出身の運営メンバーがいま推しています。",kai:"12/1"}
+    {"place": "奈良市", "tag": "人・県民性", "title": "奈良クラブ", "body": "奈良市を拠点にするJリーグのクラブで、奈良出身の運営メンバーがいま推しています。", "kai": "12/1", "city": "奈良市"},
+    {"tag": "食べもの", "title": "きな粉で食べるお雑煮", "body": "白味噌のお雑煮から、お餅を取り出してきな粉をつけて食べます。", "kai": "12/15"}
+  ],
+  tottori:[
+    {"place": "智頭町・若桜町", "tag": "観光地・自然", "title": "智頭急行と若桜鉄道", "body": "智頭急行は電化されていないので、気動車（いわゆる汽車）が走っています。1両だけの車両がかわいかったという話や、近くの恋山形駅の話も出ました。", "kai": "12/1", "city": "智頭町、若桜町"}
+  ],
+  okayama:[
+    {"place": "西粟倉村", "tag": "人・県民性", "title": "合併しなかった村", "body": "人口は1,250人ほどで、そのうち2割以上が移住してきた人だそうです。村の9割以上は山です。", "kai": "12/1", "city": "西粟倉村"},
+    {"place": "西粟倉村", "tag": "人・県民性", "title": "役場の動きが速い", "body": "イベントに出たいと相談したら、2日後くらいにはOKが出たそうです。", "kai": "12/1", "city": "西粟倉村"},
+    {"place": "西粟倉村", "tag": "人・県民性", "title": "村の木でできた役場", "body": "庁舎の9割以上に村の木を使っています。図書館や無料のコワーキングスペースもあって、役場で作業していると村の人が話しかけてくれるそうです。", "kai": "12/1", "city": "西粟倉村"},
+    {"place": "西粟倉村", "tag": "観光地・自然", "title": "薪で沸かす冷泉の温泉宿", "body": "湧いている水は14度くらいしかないので、山に捨てられるはずだった木を買い取って、薪で沸かしています。", "kai": "12/1", "city": "西粟倉村"},
+    {"place": "西粟倉村", "tag": "観光地・自然", "title": "卵型のサウナ", "body": "世界に5つしかない卵型のサウナがあって、出たらそのまま目の前の川に飛び込めます。", "kai": "12/1", "city": "西粟倉村"},
+    {"place": "西粟倉村", "tag": "人・県民性", "title": "百年の森構想", "body": "50年前から50年後まで森を守り、森と一緒に村を続けていこうという考え方です。村のあちこちにこの言葉が書いてあります。", "kai": "12/1", "city": "西粟倉村"},
+    {"place": "西粟倉村", "tag": "観光地・自然", "title": "大阪から行ける", "body": "大阪から車で1時間45分くらいです。特急スーパーはくとなら、隣町まで2時間半くらいで行けます。兵庫と鳥取との県境にある村です。", "kai": "12/1", "city": "西粟倉村"}
+  ],
+  yamaguchi:[
+    {"place": "光市", "tag": "観光地・自然", "title": "象鼻ヶ崎の初日の出", "body": "光市の象鼻ヶ崎で初日の出を見る、という話が出ました。", "kai": "12/15", "city": "光市"}
+  ],
+  tokushima:[
+    {"place": "徳島市", "tag": "祭り・文化", "title": "阿波おどり", "body": "徳島出身の人が自己紹介したとたん、「阿波おどり！」と声が上がりました。", "kai": "12/1", "city": "徳島市"},
+    {"place": "徳島空港（松茂町）", "tag": "食べもの", "title": "徳島ラーメン", "body": "徳島空港で食べたことがある人がいました。", "kai": "12/1", "city": "松茂町"},
+    {"tag": "食べもの", "title": "おせちの焼きブリ", "body": "おせちにはブリを焼いて入れるそうです。関西はブリ、関東は鮭という話にもなりました。", "kai": "12/15"},
+    {"tag": "食べもの", "title": "赤だしのお雑煮", "body": "徳島のお雑煮は赤だし系だそうです。", "kai": "12/15"}
+  ],
+  kagawa:[
+    {"tag": "食べもの", "title": "あんこ餅のお雑煮", "body": "白味噌のお雑煮に、あんこ入りのお餅を入れるそうです。", "kai": "12/15"}
   ]
 };
 
@@ -1000,7 +1059,8 @@ const state={
   tab:"feed",       /* feed | all | stats */
   sort:"newest",    /* newest | north */
   regFilter:"all",  /* all | filled | empty */
-  mpane:"map"       /* map | list | board */
+  mpane:"map",      /* map | list | board */
+  city:""
 };
 
 const matchesQuery=(p,c)=>{
@@ -1009,6 +1069,7 @@ const matchesQuery=(p,c)=>{
   const hay=[p.name,p.region,c.place||"",c.tag||"",c.title||"",c.body||"",c.kai||""].join(" ").toLowerCase();
   return hay.includes(q);
 };
+const cityList=c=>String(c.city||"").split(/[、,，・\s]+/).map(x=>x.trim()).filter(Boolean);
 const items=id=>(CHARMS[id]||[]).filter(c=>(!state.genre||genreOf(c).k===state.genre)&&(!state.kai||(c.kai||"")===state.kai)&&matchesQuery(byId[id],c));
 const count=id=>items(id).length;
 const totalStories=()=>ORDER.reduce((a,id)=>a+count(id),0);
@@ -1261,8 +1322,11 @@ function fromHash(){
 }
 function go(n,o={}){
   const wasKey=`${state.view}:${state.region||""}:${state.pref||""}`;
+  const prevPref=state.pref;
   state.view=n.view;state.region=n.region||null;state.pref=n.pref||null;
+  if(state.view!=="pref"||state.pref!==prevPref)state.city=n.city||"";
   document.body.dataset.view=state.view;
+  if(state.view!=="pref"||state.pref!==prevPref)hideMuni();
   const nowKey=`${state.view}:${state.region||""}:${state.pref||""}`;
   hover("");hideTooltip();
   const switchedToMap=Boolean(o.openMap&&narrow.matches&&state.mpane!=="map");
@@ -1273,7 +1337,7 @@ function go(n,o={}){
   }
   paint();
   if(wasKey!==nowKey)sheet.scrollTop=0;
-  const finish=()=>{showLabels();if(state.view==="pref")triggerRipple(state.pref);else triggerRipple("")};
+  const finish=()=>{showLabels();if(state.view==="pref"){triggerRipple(state.pref);showMuni(state.pref)}else triggerRipple("")};
   const runCamera=()=>{
     if(wasKey!==nowKey||o.first){
       hideLabels();
@@ -1289,7 +1353,7 @@ addEventListener("hashchange",()=>{const n=fromHash();const h=n.pref||(n.region?
 addEventListener("keydown",e=>{
   if(e.key==="/"&&!e.target.closest("input,textarea,select")){e.preventDefault();$("#search").focus();return}
   if(e.target.closest&&e.target.closest("select,input,textarea"))return;
-  if(e.key==="Escape"){if(state.view==="pref")go({view:"region",region:state.region});else if(state.view==="region")go({view:"all"})}
+  if(e.key==="Escape"){if(state.view==="pref"&&state.city){setCity("");return}if(state.view==="pref")go({view:"region",region:state.region});else if(state.view==="region")go({view:"all"})}
   if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
     const d=e.key==="ArrowRight"?1:-1;
     if(state.view==="pref"){const ps=inRegion(state.region),i=ps.findIndex(p=>p.id===state.pref);go({view:"pref",region:state.region,pref:ps[(i+d+ps.length)%ps.length].id})}
@@ -1405,6 +1469,7 @@ function paint(){
   renderKaiSelect();
   renderGenrePills();
   crumbs();renderSheet();renderBoard();
+  if(typeof renderMuni==="function"&&muniShownFor)renderMuni();
 }
 
 $("#resetAllBtn").addEventListener("click",()=>{
@@ -1416,9 +1481,9 @@ $("#resetAllBtn").addEventListener("click",()=>{
 function crumbs(){
   const c=$("#crumbs");let h="";
   $("#home").hidden=state.view==="all";
-  if(state.view!=="all")h=state.view==="pref"?`<button type="button" data-to="region">${esc(chiho(state.region))}</button><span class="sp" aria-hidden="true">›</span><b>${esc(byId[state.pref].name)}</b>`:`<b>${esc(chiho(state.region))}</b>`;
+  if(state.view!=="all")h=state.view==="pref"?`<button type="button" data-to="region">${esc(chiho(state.region))}</button><span class="sp" aria-hidden="true">›</span>`+(state.city?`<button type="button" data-to="pref">${esc(byId[state.pref].name)}</button><span class="sp" aria-hidden="true">›</span><b>${esc(state.city)}</b>`:`<b>${esc(byId[state.pref].name)}</b>`):`<b>${esc(chiho(state.region))}</b>`;
   c.innerHTML=h;c.hidden=!h;
-  c.querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.to==="all"?{view:"all"}:{view:"region",region:state.region}));
+  c.querySelectorAll("button").forEach(b=>b.onclick=()=>b.dataset.to==="pref"?setCity(""):go(b.dataset.to==="all"?{view:"all"}:{view:"region",region:state.region}));
   $("#hint").textContent=state.view==="all"?"気になる地方や、色がついた県を押してみてください":"県を押すと、その県の話が読めます";
   $("#hint").style.display=state.view==="pref"?"none":"";
 }
@@ -1548,7 +1613,8 @@ function renderSheet(){
       h+=`<div class="empty"><p>当てはまる県はありません。</p></div>`;
     }
   }else{
-    const p=byId[state.pref],r=R[p.region],all=CHARMS[p.id]||[],l=items(p.id);
+    const p=byId[state.pref],r=R[p.region],all=CHARMS[p.id]||[],lp=items(p.id),l=state.city?lp.filter(c=>cityList(c).includes(state.city)):lp;
+    const cset=[...new Set(lp.flatMap(cityList))];
     const sib=inRegion(r.k),curIdx=sib.findIndex(x=>x.id===p.id);
     const prevP=sib[(curIdx-1+sib.length)%sib.length],nextP=sib[(curIdx+1)%sib.length];
 
@@ -1559,6 +1625,8 @@ function renderSheet(){
         <button type="button" class="mini-btn" data-copy-link="${p.id}">リンクをコピー</button>
       </div>
       <div class="ph" style="--c:${r.c}"><div class="sil-box">${sil(p.id,"sil",r.c)}</div><div><button type="button" class="rtag" data-region="${r.id}" style="--c:${r.c}">${esc(chiho(r.k))}</button><h2>${esc(p.name)}</h2></div></div>`;
+    if(state.city)h+=`<div class="cityf" style="--c:${r.c}"><span>${esc(state.city)}の話</span><button type="button" data-city="">${esc(p.name)}ぜんたいを見る</button></div>`;
+    else if(cset.length>1)h+=`<div class="cities" style="--c:${r.c}">${cset.map(n=>`<button type="button" data-city="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join("")}</div>`;
     if(l.length){
       h+=`<ol class="charms">${l.map((c,idx)=>{
         const g=genreOf(c);
@@ -1582,6 +1650,7 @@ function renderSheet(){
 sheet.addEventListener("click",e=>{
   const t=e.target.closest("button");if(!t)return;
   if(t.dataset.go){const id=t.dataset.go;go({view:"pref",region:byId[id].region,pref:id},{openMap:true})}
+  else if(t.dataset.city!==undefined)setCity(t.dataset.city);
   else if(t.dataset.region)go({view:"region",region:RID[t.dataset.region].k});
   else if(t.dataset.genre!==undefined){state.genre=t.dataset.genre;paint();showLabels()}
   else if(t.dataset.tab){state.tab=t.dataset.tab;renderSheet()}
@@ -1661,7 +1730,7 @@ const ro=new ResizeObserver(()=>{
   const w=box.clientWidth,h=box.clientHeight;
   if(w>0&&h>0&&(Math.abs(w-lastW)>2||Math.abs(h-lastH)>2)){
     lastW=w;lastH=h;
-    if(!anim){setVB(goal());showLabels()}
+    if(!anim){setVB(goal());showLabels();if(muniShownFor)placeMuniLabels()}
   }
 });
 ro.observe(box);
@@ -1711,7 +1780,7 @@ async function loadFromSheet(){
     if(rows.length<2)return;
     const head=rows[0].map(h=>h.trim().toLowerCase());
     const idx=k=>head.indexOf(k);
-    const iPref=idx("pref"),iPlace=idx("place"),iTag=idx("tag"),iTitle=idx("title"),iBody=idx("body"),iKai=idx("kai");
+    const iPref=idx("pref"),iPlace=idx("place"),iTag=idx("tag"),iTitle=idx("title"),iBody=idx("body"),iKai=idx("kai"),iCity=idx("city");
     if(iPref<0||iTitle<0)return;
     Object.keys(CHARMS).forEach(k=>delete CHARMS[k]);
     KAI.length=0;
@@ -1726,13 +1795,91 @@ async function loadFromSheet(){
         tag:iTag>=0?(r[iTag]||"").trim():"その他",
         title,
         body:iBody>=0?(r[iBody]||"").trim():"",
-        kai
+        kai,
+        city:iCity>=0?(r[iCity]||"").trim():""
       });
       if(kai&&!KAI.includes(kai))KAI.push(kai);
     });
     paint();showLabels();
+    if(muniShownFor)renderMuni();
   }catch(e){}
 }
+
+/* ===== 市町村の地図 ===== */
+const MUNI={},muniSvg=$("#muni"),mlabels=$("#mlabels");
+let muniShownFor="",muniReq=0;
+function hideMuni(){muniShownFor="";muniSvg.classList.remove("show");mlabels.classList.remove("show");box.classList.remove("muni-on")}
+async function showMuni(id){
+  const req=++muniReq;
+  try{
+    if(!MUNI[id]){const res=await fetch(`muni/${id}.json`);if(!res.ok)return;MUNI[id]=await res.json()}
+  }catch(e){return}
+  if(req!==muniReq||state.view!=="pref"||state.pref!==id)return;
+  const d=MUNI[id],r=R[byId[id].region];
+  muniSvg.style.setProperty("--c",r.c);
+  muniSvg.innerHTML=d.m.map((m,i)=>`<path d="${m.d}" data-i="${i}"><title>${esc(m.n)}</title></path>`).join("");
+  muniShownFor=id;
+  renderMuni();
+  box.classList.add("muni-on");
+  requestAnimationFrame(()=>{muniSvg.classList.add("show");mlabels.classList.add("show")});
+}
+let mvb=[0,0,1,1];
+function muniFit(){
+  const d=MUNI[muniShownFor];if(!d)return;
+  const W=box.clientWidth||1,H=box.clientHeight||1;
+  const top=narrow.matches?54:58,bot=narrow.matches?30:44,side=narrow.matches?14:28;
+  const s=Math.min((W-side*2)/d.w,(H-top-bot)/d.h);
+  const vw=W/s,vh=H/s;
+  mvb=[-(W-d.w*s)/2/s,-(top+(H-top-bot-d.h*s)/2)/s,vw,vh];
+  muniSvg.setAttribute("viewBox",mvb.map(n=>n.toFixed(2)).join(" "));
+}
+function cityCount(name){return items(muniShownFor).filter(c=>cityList(c).includes(name)).length}
+function renderMuni(){
+  const d=MUNI[muniShownFor];if(!d)return;
+  muniFit();
+  const ps=muniSvg.querySelectorAll("path");
+  d.m.forEach((m,i)=>{
+    const n=cityCount(m.n),el=ps[i];if(!el)return;
+    const lv=n>=5?" lv3":n>=2?" lv2":"";
+    el.setAttribute("class",(n?"on"+lv:"")+(state.city&&state.city===m.n?" sel":"")+(state.city&&state.city!==m.n&&n?" dim":""));
+  });
+  const sel=d.m.findIndex(m=>m.n===state.city);
+  if(sel>=0&&ps[sel])muniSvg.appendChild(ps[sel]);
+  muniSvg.querySelectorAll(".mdot").forEach(x=>x.remove());
+  const rr=(4/((box.clientWidth||1)/mvb[2])).toFixed(2);
+  d.m.forEach(m=>{if(cityCount(m.n))muniSvg.insertAdjacentHTML("beforeend",`<circle class="mdot" cx="${m.c[0]}" cy="${m.c[1]}" r="${rr}"/>`)});
+  mlabels.innerHTML=d.m.map((m,i)=>{const n=cityCount(m.n);return n?`<button type="button" class="ml${state.city===m.n?" sel":""}" data-city="${esc(m.n)}" data-i="${i}"><b>${esc(m.n)}</b><span class="n">${n}</span></button>`:""}).join("");
+  placeMuniLabels();
+}
+function placeMuniLabels(){
+  const d=MUNI[muniShownFor];if(!d)return;
+  muniFit();
+  const W=box.clientWidth,H=box.clientHeight,s=W/mvb[2];
+  const rs=[...mlabels.querySelectorAll(".ml")].map(b=>{const m=d.m[+b.dataset.i],w=b.offsetWidth,h=b.offsetHeight;return {b,w,h,x:(m.c[0]-mvb[0])*s-w/2,y:(m.c[1]-mvb[1])*s-h-9}});
+  resolveOverlap(rs,W,H,50,40);
+  rs.forEach(r=>{r.b.style.transform=`translate(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px)`});
+}
+function setCity(name){
+  state.city=state.city===name?"":name;
+  paint();
+  if(narrow.matches&&state.mpane==="map")sheet.scrollTop=0;
+}
+mlabels.addEventListener("click",e=>{const b=e.target.closest("[data-city]");if(b)setCity(b.dataset.city)});
+muniSvg.addEventListener("click",e=>{
+  const i=e.target.dataset&&e.target.dataset.i;if(i===undefined)return;
+  const m=MUNI[muniShownFor].m[+i];
+  if(cityCount(m.n))setCity(m.n);else if(state.city)setCity("");
+});
+muniSvg.addEventListener("pointermove",e=>{
+  if(e.pointerType==="touch")return;
+  const i=e.target.dataset&&e.target.dataset.i;if(i===undefined){hideTooltip();return}
+  const m=MUNI[muniShownFor].m[+i],n=cityCount(m.n),rect=box.getBoundingClientRect();
+  tooltip.style.left=Math.max(120,Math.min(rect.width-120,e.clientX-rect.left))+"px";
+  tooltip.style.top=Math.max(76,e.clientY-rect.top)+"px";
+  tooltip.innerHTML=`<div class="tt-top"><span>${esc(m.n)}</span></div><p class="tt-body">${n?esc(items(muniShownFor).filter(c=>cityList(c).includes(m.n)).slice(0,2).map(c=>c.title).join("・")):"まだ話は出ていません"}</p>`;
+  tooltip.classList.add("show");
+});
+muniSvg.addEventListener("pointerleave",hideTooltip);
 
 go(fromHash(),{first:true,fromHash:true});
 loadFromSheet();
